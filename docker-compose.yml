@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # FastAPI Backend Service
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: engineering-intelligence-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite_data:/app/data
+    env_file:
+      - .env
+    environment:
+      - ENVIRONMENT=production
+      - DEBUG=False
+      - DATABASE_URL=sqlite:///./data/engineering_intelligence.db
+      - LOG_LEVEL=INFO
+      - LOG_FORMAT=json
+    # Note: If you want the container to index codebase directories from your host machine,
+    # you can mount them here. For example:
+    # volumes:
+    #   - sqlite_data:/app/data
+    #   - C:/Users/adith/OneDrive/Desktop:/app/host_repos
+
+  # Frontend React Client Service served via Nginx
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=http://localhost:8000
+    container_name: engineering-intelligence-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  sqlite_data:
+    driver: local

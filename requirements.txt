@@ -1,0 +1,21 @@
+# Web API Framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.22.0
+
+# Settings & Configuration Management
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-dotenv>=1.0.0
+
+# Database Connectors & ORM
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.6
+
+# AI Integration
+openai>=1.0.0
+requests>=2.31.0
+
+# Testing Suite
+pytest>=7.3.0
+pytest-asyncio>=0.21.0
+pytest-mock>=3.10.0

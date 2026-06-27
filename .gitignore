@@ -1,0 +1,33 @@
+# Python ignore rules
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+venv/
+.venv/
+env/
+.env
+.env.local
+.env.*
+
+# Database files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Node / Frontend ignore rules
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+.oxlintrc.json
+
+# Docker / Container files
+.docker/
+
+# OS specific files
+.DS_Store
+Thumbs.db

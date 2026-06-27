@@ -1,0 +1,23 @@
+[
+  {
+    "query": "Why do we use sqlite as the primary data store?",
+    "expected_memories": ["structural", "architectural"],
+    "expected_sources": ["doc::adr-001", "file::src/database.py"],
+    "expected_reasoning_path": ["repo::default", "file::src/database.py"],
+    "ground_truth_keywords": ["sqlite", "local", "concurrency", "postgres"]
+  },
+  {
+    "query": "What caused the incident on 2026-06-26 regarding database deadlocks?",
+    "expected_memories": ["failure", "operational"],
+    "expected_sources": ["doc::incident-lockout", "evt::outage-deadlock"],
+    "expected_reasoning_path": ["evt::outage-deadlock", "doc::incident-lockout"],
+    "ground_truth_keywords": ["deadlock", "parallel", "SQLite", "restart"]
+  },
+  {
+    "query": "Who owns cache.py and reviewed the latest updates?",
+    "expected_memories": ["human", "structural"],
+    "expected_sources": ["file::src/cache.py", "dev::adith"],
+    "expected_reasoning_path": ["file::src/cache.py"],
+    "ground_truth_keywords": ["adith", "reviewed", "owner"]
+  }
+]
