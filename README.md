@@ -25,7 +25,7 @@ graph TD
         E[NVIDIA Embedding NIM - bge-m3]
     end
 
-    subgraph SQLite Storage (WAL Mode)
+    subgraph "SQLite Storage (WAL Mode)"
         F[(SQLite Database)]
         F1[Property Graph: Nodes & Edges]
         F2[Vector Embeddings Index]
