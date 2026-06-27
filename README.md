@@ -8,15 +8,63 @@ Engineering Artifacts ➔ Extraction Layer ➔ Knowledge Graph ➔ Engineering M
 
 ---
 
+## 🏗️ Architecture Diagram
+
+Below is the platform's multi-agent reasoning and ingestion architecture:
+
+```mermaid
+graph TD
+    subgraph Raw Input Layer
+        A[Git Logs & Commits]
+        B[AST Syntax - Python/TS]
+        C[Markdown ADRs & Incidents]
+    end
+
+    subgraph Ingestion Workers
+        D[Pipeline Coordinator]
+        E[NVIDIA Embedding NIM - bge-m3]
+    end
+
+    subgraph SQLite Storage (WAL Mode)
+        F[(SQLite Database)]
+        F1[Property Graph: Nodes & Edges]
+        F2[Vector Embeddings Index]
+        F3[LLM Completion Cache]
+    end
+
+    subgraph Reasoning Engine
+        G[FastAPI API Router]
+        H[Agent Orchestrator]
+        I[NVIDIA NIM Core LLMs]
+    end
+
+    subgraph Client Panel
+        J[React Vite Dashboard]
+    end
+
+    A & B & C --> D
+    D -->|Embed text chunks| E
+    E -->|Vectors| D
+    D -->|Writers| F1 & F2
+    J -->|Query / Ingest / Clear| G
+    G --> H
+    H -->|Hybrid vector retrieve| F1 & F2
+    H -->|CoT Reasoning & Planning| I
+    I -->|Result NDJSON stream| G
+    G -->|SSE Streams| J
+```
+
+---
+
 ## 📖 Key Documentation Modules
 For detailed configurations, see:
-*   [ARCHITECTURE.md](file:///c:/Users/adith/OneDrive/Desktop/Engineering-team/ARCHITECTURE.md): Technical layout, capability routers, and custom retrieval pipelines.
-*   [SETUP.md](file:///c:/Users/adith/OneDrive/Desktop/Engineering-team/SETUP.md): Quickstart instructions, env files, and uvicorn startup.
-*   [API.md](file:///c:/Users/adith/OneDrive/Desktop/Engineering-team/API.md): API reference guide for REST endpoints.
-*   [DEVELOPER_GUIDE.md](file:///c:/Users/adith/OneDrive/Desktop/Engineering-team/DEVELOPER_GUIDE.md): Registering memory types, capabilities, and extending the schema.
-*   [TESTING.md](file:///c:/Users/adith/OneDrive/Desktop/Engineering-team/TESTING.md): Running pytests and quantitative evaluations.
-*   [TROUBLESHOOTING.md](file:///c:/Users/adith/OneDrive/Desktop/Engineering-team/TROUBLESHOOTING.md): Database locking, key configurations, and caching.
-*   [CHANGELOG.md](file:///c:/Users/adith/OneDrive/Desktop/Engineering-team/CHANGELOG.md): Migration history from Google Gemini to NVIDIA NIM.
+*   [ARCHITECTURE.md](ARCHITECTURE.md): Technical layout, capability routers, and custom retrieval pipelines.
+*   [SETUP.md](SETUP.md): Quickstart instructions, env files, and uvicorn startup.
+*   [API.md](API.md): API reference guide for REST endpoints.
+*   [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md): Registering memory types, capabilities, and extending the schema.
+*   [TESTING.md](TESTING.md): Running pytests and quantitative evaluations.
+*   [TROUBLESHOOTING.md](TROUBLESHOOTING.md): Database locking, key configurations, and caching.
+*   [CHANGELOG.md](CHANGELOG.md): Migration history from Google Gemini to NVIDIA NIM.
 
 ---
 
